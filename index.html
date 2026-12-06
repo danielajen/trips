@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trips</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0b1220);--ink:light-dark(#0e1726,#e8eef7);--mut:light-dark(#566275,#9aa8bc);--card:light-dark(#fff,#121c2e);--line:light-dark(#dbe3ee,#22314a);--sea:#0b5fa5;--pink:#ff3d7f;--sun:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:clamp(28px,6vw,72px) max(5vw,16px)}
+h1{font:700 clamp(34px,6vw,56px)/1.05 "Space Grotesk",sans-serif;margin:0 0 8px}
+p{color:var(--mut);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+a.trip{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sea);border-radius:16px;padding:22px}
+a.trip:hover,a.trip:focus-visible{border-color:var(--pink);outline:none}
+a.trip b{font:700 26px/1.1 "Space Grotesk",sans-serif}
+a.trip span{color:var(--mut);font-size:15px}
+a.trip em{font-style:normal;font:700 30px "Space Grotesk",sans-serif;color:var(--pink)}
+</style></head><body><main>
+<h1>Trips</h1>
+<p>Flights, stays, photos and nights out for each trip, with links to book.</p>
+<div class="grid">
+<a class="trip" href="nyc/"><span>Feb 15–18, 2027 · 3 people</span><b>New York City</b><span>Porter nonstop from Billy Bishop · Pestana CR7 Times Square</span><em>C$764 each</em></a>
+<a class="trip" href="spain/"><span>May 18–29, 2027 · 4 people</span><b>Spain: Madrid · Ibiza · Barcelona</b><span>Icelandair · 3 apartments by the clubs and beaches</span><em>C$1,786 each</em></a>
+</div>
+</main></body></html>
