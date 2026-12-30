@@ -1,0 +1,30 @@
+name: Publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      os:
+        description: Runner to use
+        default: ubuntu-24.04-arm
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ${{ inputs.os || 'ubuntu-24.04-arm' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir _site && cp -R index.html .nojekyll asia nyc spain _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: d
+        uses: actions/deploy-pages@v4
