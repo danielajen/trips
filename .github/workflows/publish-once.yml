@@ -1,0 +1,26 @@
+name: Publish once from Mac
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: [self-hosted, trips-once]
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: COPYFILE_DISABLE=1 tar --format ustar -cf "$RUNNER_TEMP/artifact.tar" index.html .nojekyll asia nyc spain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+      - id: d
+        uses: actions/deploy-pages@v4
